@@ -1,0 +1,33 @@
+{
+  "name": "Ridgeline Cycles",
+  "colors": {
+    "primary": "#173D4A",
+    "accent": "#F4BE62",
+    "background": "#F5F3ED",
+    "surface": "#FFFFFF",
+    "text": "#17252B",
+    "muted": "#52636A"
+  },
+  "fonts": {
+    "heading": "Barlow Condensed",
+    "body": "Source Sans 3"
+  },
+  "formats": {
+    "social-card": [
+      1200,
+      630
+    ],
+    "square": [
+      1080,
+      1080
+    ],
+    "story": [
+      1080,
+      1920
+    ],
+    "slide": [
+      1920,
+      1080
+    ]
+  }
+}
