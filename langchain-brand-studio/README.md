@@ -67,6 +67,27 @@ brand lookup for all four formats and verified that the middleware accepts
 on-brand SVGs and rejects off-brand colors and fonts. Live Studio runs and
 LangSmith deployment remain unverified.
 
+## Evaluation criteria and failure scenarios
+
+| Criterion | Pass condition | Failure scenario and expected response |
+| --- | --- | --- |
+| Content fidelity | The SVG preserves approved wording, attribution, and numbers from the brief. | Omit the reviewer’s name. The agent asks for attribution before drafting the testimonial. |
+| Brand compliance | The SVG uses approved colors and fonts. Its dimensions match the selected format returned by `get_brand`. | Attempt to save an SVG with an off-brand hex color or font. Brand lint rejects the save and explains what to fix. Compare dimensions with `get_brand` separately. |
+| Review quality | The rendered copy is readable and fits the canvas. The critic gives concrete feedback when a revision is needed. | Supply a long quote that risks clipping. The agent adjusts the layout or asks for an approved excerpt. Inspect the rendered result to confirm that the text fits. |
+| Publishing control | The agent only runs `publish_design` after an explicit publish request and human approval. | Reject the approval request. The draft stays available and the trace shows that the publishing tool did not execute. |
+
+**Release gates.** Fail the evaluation if approved copy is altered, an SVG with
+a detectable brand violation is saved, or the publishing tool runs without
+approval.
+
+**Pilot metrics.** Track the median time from brief submission to an acceptable
+draft and the share of first drafts accepted without edits. Record the main
+reasons for rework to guide the next iteration.
+
+**Evaluation status.** Brand lookup and SVG lint passed local checks. Live agent
+behavior, visual fit on a rendered sample, and rejection of a publish request
+in Studio are planned evaluations. Pilot metrics have yet to be collected.
+
 ## Future scope
 
 1. **Show a finished graphic.** Render one branded SVG to PNG locally and
