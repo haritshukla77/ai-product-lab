@@ -16,6 +16,50 @@ for the [Managed Agents Module 1 lab](https://academy.langchain.com/courses/take
 - Pauses for approval before running `publish_design`. Actual Slack publishing
   requires the PNG rendering and Slack configuration from later modules.
 
+## High-level flow
+
+```mermaid
+flowchart TD
+    A["Brief and approved copy"] --> B["Load brand guidelines and layout skill"]
+    B --> C["Look up palette, fonts, and canvas with get_brand"]
+    C --> D["Draft or revise SVG"]
+    D --> E{"Does the SVG pass brand lint?"}
+    E -->|No| D
+    E -->|Yes| F["Save SVG"]
+    F --> G{"Critic review already complete?"}
+    G -->|No| H["Critic reviews copy, readability, and layout"]
+    H -->|Apply fixes| D
+    H -->|Ready| I["Deliver reviewed SVG"]
+    G -->|Yes| I
+    I -->|User requests publishing| J{"Human approves?"}
+    J -->|Reject| K["Keep the draft"]
+    J -->|Approve| L["Run publish_design"]
+```
+
+The critic reviews each draft once. Any resulting SVG edits pass through brand
+lint again. Module 1 wires the approval step. Posting to Slack also requires
+PNG rendering and the Slack setup from later modules.
+
+## Product management learnings
+
+- **Scope the first version around the user’s job.** The intended user is a
+  small-business marketer who needs a shareable graphic from approved copy.
+  I scoped Module 1 around drafting and reviewing a branded SVG. Rendering
+  and Slack delivery are follow-on work.
+- **Turn “on-brand” into acceptance criteria.** The brand tool supplies approved
+  dimensions, colors, and fonts. Middleware blocks detected off-brand hex
+  colors and fonts. The critic reviews the saved draft for qualities that
+  require judgment, such as attribution, readability, and whether the copy fits.
+- **Ask for approval when the audience changes.** A draft can be revised
+  within the workflow. Publishing can make it visible to a wider audience,
+  so the agent pauses for an explicit human decision.
+- **Measure time and rework in a pilot.** I would track time from brief to
+  approved design, the share of drafts approved without edits, and the most
+  common reasons for rework. These are proposed measures.
+- **Match verification to the budget.** I verified the build, server startup,
+  brand lookup, and SVG lint locally. Live model runs and deployment remain
+  open because paid API testing was outside the project budget.
+
 ## Verification status
 
 The app compiled and the local LangGraph server started. Local checks exercised
