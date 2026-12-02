@@ -5,6 +5,8 @@ for Ridgeline Cycles, a fictional neighborhood bike shop. Built from the
 [LangChain Academy starter repository](https://github.com/langchain-ai/lca-managed-agents)
 for the [Managed Agents Module 1 lab](https://academy.langchain.com/courses/take/managed-agents/multimedia/79677889-module-1-lab).
 
+[Workflow diagram](#high-level-flow) · [Product management learnings](#product-management-learnings) · [Evaluation criteria and pilot metrics](#evaluation-criteria-and-failure-scenarios) · [Verification status](#verification-status) · [Future scope](#future-scope) · [Run in Studio](#run-in-studio)
+
 ## What the agent does
 
 - Reads the brand guidelines and a layout skill for the requested graphic.
