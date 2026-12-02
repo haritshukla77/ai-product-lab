@@ -67,6 +67,16 @@ brand lookup for all four formats and verified that the middleware accepts
 on-brand SVGs and rejects off-brand colors and fonts. Live Studio runs and
 LangSmith deployment remain unverified.
 
+## Future scope
+
+1. **Show a finished graphic.** Render one branded SVG to PNG locally and
+   include it as a sample. Then validate that the agent can render and inspect
+   its own output in a sandbox.
+2. **Use existing source material.** Pilot a user-owned Notion connection so
+   marketers can create graphics from launch briefs they already have access to.
+3. **Automate recurring work.** Pilot a weekly stats card using agent-owned data
+   and verify that it runs on schedule without a manual request.
+
 ## Run in Studio
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and use Python 3.11 or later.
