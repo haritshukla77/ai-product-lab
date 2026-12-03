@@ -1,0 +1,13 @@
+{
+  "name": "mistral-chat-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal chat web app using the official Mistral TypeScript/JavaScript SDK",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "@mistralai/mistralai": "^4.1.0"
+  }
+}
